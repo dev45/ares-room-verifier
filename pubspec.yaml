@@ -1,0 +1,9 @@
+name: ares_room_verifier
+description: Verifica salas de Ares por UDP y actualiza la lista en Firebase.
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  http: ^1.2.0
