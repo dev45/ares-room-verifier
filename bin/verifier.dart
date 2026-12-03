@@ -268,8 +268,13 @@ Future<void> main() async {
     }
   }
 
-  final silent = known.keys.where((k) => !alive.containsKey(k)).length;
+    final silentKeys =
+      known.keys.where((k) => !alive.containsKey(k)).toList()..sort();
   final fresh = alive.keys.where((k) => !known.containsKey(k)).length;
+
   print('Respondieron: ${alive.length} (nuevas: $fresh) | guardadas: $saved');
-  print('Conocidas sin respuesta UDP: $silent (no se tocan)');
+  print('Conocidas sin respuesta UDP: ${silentKeys.length} (no se tocan)');
+  for (final k in silentKeys) {
+    print('  sin UDP: $k  ${known[k]?['nombre'] ?? ''}');
+  }
 }
