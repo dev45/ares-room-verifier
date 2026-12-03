@@ -1,0 +1,24 @@
+name: Verificar salas
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'   # cada 20 min (GitHub puede retrasarlo)
+  workflow_dispatch:          # botón "Run workflow" para probar a mano
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+
+      - name: Instalar dependencias
+        run: dart pub get
+
+      - name: Sondear salas
+        run: dart run bin/verifier.dart
+        env:
+          # Opcional: solo si cierras las reglas de escritura de Firebase.
+          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
